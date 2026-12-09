@@ -23,9 +23,10 @@ Mi terminal de Windows en **Catppuccin Macchiato**, con un prompt en tonos lila 
 |---|---|---|
 | Windows Terminal | `windows-terminal/settings.json` | Colores Catppuccin Macchiato, FiraCode Nerd Font, cursor de barra, PowerShell transparente con efecto acrílico |
 | Prompt | `powershell/catppuccin-lila.omp.json` | Tema de oh-my-posh: SO, usuario, carpeta y rama de git en tonos lila y azul; hora y duración del comando a la derecha; `❯` rojo si el comando falla |
-| Perfil | `powershell/Microsoft.PowerShell_profile.ps1` | Colores de PSReadLine, atajos, zoxide, Terminal-Icons y funciones útiles (`Show-Help` las lista); basado en el de Chris Titus |
+| Perfil de PowerShell | `powershell/Microsoft.PowerShell_profile.ps1` | El script que PowerShell 7 corre cada vez que abres una consola: carga el prompt, fastfetch, zoxide y Terminal-Icons, pone los colores al escribir y define atajos (`gs`, `ll`, `mkcd`…; `Show-Help` los lista). Basado en el de Chris Titus |
 | Bienvenida | `fastfetch/` | Logo de AETHA en Braille con degradado e información del sistema; muestra todos los discos conectados |
-| VS Code | `vscode/` | Preferencias (Catppuccin, Fira Code, formateadores) y la lista de extensiones |
+
+La configuración de VS Code está en su propio repo: [vscode-settings](https://github.com/AndresGacharna/vscode-settings).
 
 ## Instalar en un PC nuevo
 
@@ -41,19 +42,30 @@ El instalador:
 2. Clona este repo en `~/windows-dotfiles`.
 3. Instala la fuente FiraCode Nerd Font y el módulo Terminal-Icons.
 4. Copia cada archivo a su lugar. Si ya había una configuración, la guarda como `.bak-fecha`.
-5. Si tienes VS Code, aplica las preferencias e instala las extensiones que falten.
+5. Si tienes VS Code, corre también el instalador de [vscode-settings](https://github.com/AndresGacharna/vscode-settings): preferencias, atajos, snippets, extensiones y la fuente Fira Code.
 
 Puedes correrlo otra vez sin problema: lo que ya está instalado se lo salta.
 
 ## Guardar cambios
 
-Cuando cambies algo en tu configuración, guárdalo en el repo:
+Cuando cambies algo (colores de la terminal, el prompt, el perfil, fastfetch o el logo), abre PowerShell 7 y corre:
 
 ```powershell
 ~/windows-dotfiles/sync.ps1 "lo que cambié"
 ```
 
-Copia tus archivos actuales al repo y los sube a GitHub. De la configuración de VS Code quita lo que solo sirve en un PC (la ruta de Python y las conexiones de SQL).
+El script:
+
+1. Copia al repo tus archivos actuales:
+   - el perfil de PowerShell y el tema del prompt, desde `Documents\PowerShell\`;
+   - la configuración de Windows Terminal;
+   - la configuración, el logo y el script de fastfetch, desde `~/.config/fastfetch/`.
+2. Hace el commit y lo sube a GitHub. Si no cambiaste nada, no sube nada.
+3. Si tienes clonado `~/vscode-settings`, guarda también tu configuración de VS Code en su repo.
+
+Sin mensaje también funciona: `~/windows-dotfiles/sync.ps1` pone la fecha como mensaje.
+
+> Haz los cambios en tus archivos de siempre (no en la carpeta del repo) y después corre `sync.ps1`. Si editas directo en el repo, el próximo `sync.ps1` lo sobrescribe con lo que tienes instalado.
 
 ## Cambiar el logo
 

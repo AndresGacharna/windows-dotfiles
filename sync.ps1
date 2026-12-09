@@ -15,18 +15,16 @@ foreach ($f in 'config.jsonc', 'aetha.txt', 'make_aetha_logo.py') {
     Copy-Item "$HOME\.config\fastfetch\$f" "$Repo\fastfetch\" -Force
 }
 
-if (Get-Command code -ErrorAction SilentlyContinue) {
-    # Quita lo que solo sirve en este PC (ruta de Python, conexiones de SQL)
-    $s = Get-Content "$env:APPDATA\Code\User\settings.json" -Raw
-    $s = $s -replace '(?m)^\s*"python\.defaultInterpreterPath".*\r?\n', ''
-    $s = [regex]::Replace($s, '(?s)\s*"mssql\.connectionGroups": \[.*?\],\r?\n', "`n")
-    Set-Content "$Repo\vscode\settings.json" $s -Encoding utf8NoBOM -NoNewline
-    code --list-extensions | Set-Content "$Repo\vscode\extensions.txt" -Encoding utf8NoBOM
+git -C $Repo add -A
+if (git -C $Repo status --porcelain) {
+    git -C $Repo diff --cached --stat
+    git -C $Repo commit -m $Message | Out-Null
+    git -C $Repo push
+    Write-Host 'Terminal: configuración guardada en GitHub.' -ForegroundColor Green
+} else {
+    Write-Host 'Terminal: nada nuevo para guardar.' -ForegroundColor DarkGray
 }
 
-git -C $Repo add -A
-if (-not (git -C $Repo status --porcelain)) { Write-Host 'Nada nuevo para guardar.' -ForegroundColor DarkGray; return }
-git -C $Repo diff --cached --stat
-git -C $Repo commit -m $Message | Out-Null
-git -C $Repo push
-Write-Host 'Configuración guardada en GitHub.' -ForegroundColor Green
+# VS Code vive en su propio repo; si está clonado, también lo guarda
+$VsSync = Join-Path $HOME 'vscode-settings\sync.ps1'
+if (Test-Path $VsSync) { & $VsSync $Message }

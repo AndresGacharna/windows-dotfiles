@@ -80,15 +80,16 @@ foreach ($f in 'config.jsonc', 'aetha.txt', 'make_aetha_logo.py') {
     Copy-WithBackup "$Repo\fastfetch\$f" "$HOME\.config\fastfetch\$f"
 }
 
-# 6. VS Code (solo si está instalado)
+# 6. VS Code: si está instalado, corre el instalador de su propio repo (vscode-settings)
 if (Get-Command code -ErrorAction SilentlyContinue) {
-    Write-Step 'Configurando VS Code'
-    Copy-WithBackup "$Repo\vscode\settings.json" "$env:APPDATA\Code\User\settings.json"
-    $have = code --list-extensions
-    Get-Content "$Repo\vscode\extensions.txt" | Where-Object { $_ -and ($have -notcontains $_) } | ForEach-Object {
-        Write-Host "   extensión: $_"
-        code --install-extension $_ --force | Out-Null
+    Write-Step 'VS Code encontrado: aplicando vscode-settings'
+    $VsRepo = Join-Path $HOME 'vscode-settings'
+    if (Test-Path (Join-Path $VsRepo '.git')) {
+        git -C $VsRepo pull --ff-only
+    } else {
+        git clone 'https://github.com/AndresGacharna/vscode-settings.git' $VsRepo
     }
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $VsRepo 'install.ps1')
 } else {
     Write-Host "`n(VS Code no está instalado: me salto su configuración)" -ForegroundColor DarkGray
 }
