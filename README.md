@@ -26,7 +26,7 @@ Mi terminal de Windows en **Catppuccin Macchiato**, con un prompt en tonos lila 
 | Perfil de PowerShell | `powershell/Microsoft.PowerShell_profile.ps1` | El script que PowerShell 7 corre cada vez que abres una consola: carga el prompt, fastfetch, zoxide y Terminal-Icons, pone los colores al escribir y define atajos (`gs`, `ll`, `mkcd`…; `Show-Help` los lista). Basado en el de Chris Titus |
 | Bienvenida | `fastfetch/` | Logo de AETHA en Braille con degradado e información del sistema; muestra todos los discos conectados |
 
-La configuración de VS Code está en su propio repo: [vscode-settings](https://github.com/AndresGacharna/vscode-settings).
+VS Code no va aquí: se sincroniza con su propio **Settings Sync** (iniciando sesión en VS Code).
 
 ## Instalar en un PC nuevo
 
@@ -42,7 +42,6 @@ El instalador:
 2. Clona este repo en `~/windows-dotfiles`.
 3. Instala la fuente FiraCode Nerd Font y el módulo Terminal-Icons.
 4. Copia cada archivo a su lugar. Si ya había una configuración, la guarda como `.bak-fecha`.
-5. Si tienes VS Code, corre también el instalador de [vscode-settings](https://github.com/AndresGacharna/vscode-settings): preferencias, atajos, snippets, extensiones y la fuente Fira Code.
 
 Puedes correrlo otra vez sin problema: lo que ya está instalado se lo salta.
 
@@ -61,7 +60,6 @@ El script:
    - la configuración de Windows Terminal;
    - la configuración, el logo y el script de fastfetch, desde `~/.config/fastfetch/`.
 2. Hace el commit y lo sube a GitHub. Si no cambiaste nada, no sube nada.
-3. Si tienes clonado `~/vscode-settings`, guarda también tu configuración de VS Code en su repo.
 
 Sin mensaje también funciona: `~/windows-dotfiles/sync.ps1` pone la fecha como mensaje.
 

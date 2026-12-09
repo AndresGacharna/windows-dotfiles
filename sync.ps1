@@ -24,7 +24,3 @@ if (git -C $Repo status --porcelain) {
 } else {
     Write-Host 'Terminal: nada nuevo para guardar.' -ForegroundColor DarkGray
 }
-
-# VS Code vive en su propio repo; si está clonado, también lo guarda
-$VsSync = Join-Path $HOME 'vscode-settings\sync.ps1'
-if (Test-Path $VsSync) { & $VsSync $Message }

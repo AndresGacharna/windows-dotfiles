@@ -80,18 +80,4 @@ foreach ($f in 'config.jsonc', 'aetha.txt', 'make_aetha_logo.py') {
     Copy-WithBackup "$Repo\fastfetch\$f" "$HOME\.config\fastfetch\$f"
 }
 
-# 6. VS Code: si está instalado, corre el instalador de su propio repo (vscode-settings)
-if (Get-Command code -ErrorAction SilentlyContinue) {
-    Write-Step 'VS Code encontrado: aplicando vscode-settings'
-    $VsRepo = Join-Path $HOME 'vscode-settings'
-    if (Test-Path (Join-Path $VsRepo '.git')) {
-        git -C $VsRepo pull --ff-only
-    } else {
-        git clone 'https://github.com/AndresGacharna/vscode-settings.git' $VsRepo
-    }
-    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $VsRepo 'install.ps1')
-} else {
-    Write-Host "`n(VS Code no está instalado: me salto su configuración)" -ForegroundColor DarkGray
-}
-
 Write-Host "`nListo. Abre Windows Terminal para ver el resultado." -ForegroundColor Green
